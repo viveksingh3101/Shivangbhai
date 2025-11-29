@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cricket-Themed Portfolio — Your Name</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    :root{
+      --green-1:#0b6623; /* pitch deep green */
+      --green-2:#2ea44f; /* lively */
+      --accent:#f6c85f; /* cricket yellow */
+      --accent-dark:#d19b3b;
+      --bg:#071221; /* dark night background */
+      --card:#0f1720;
+      --glass: rgba(255,255,255,0.04);
+      --muted:#9aa6b2;
+      --glass-2: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 500px at 10% 10%, rgba(46,164,79,0.08), transparent),
+                  radial-gradient(800px 400px at 90% 90%, rgba(11,102,35,0.06), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding-bottom:64px;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ---------- LAYOUT ---------- */
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* ---------- NAV ---------- */
+    header{position:sticky;top:12px;z-index:30}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,var(--green-2),var(--green-1));display:grid;place-items:center;font-weight:800;font-family:Montserrat;color:#05240f;box-shadow:0 6px 18px rgba(46,164,79,0.12);
+    }
+    .brand h1{font-size:16px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav a{margin-left:18px;font-weight:600;color:var(--muted);font-size:14px}
+    nav a.primary{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#071221;padding:8px 12px;border-radius:10px;margin-left:20px}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px
+    }
+    .hero-card{background:linear-gradient(180deg,var(--glass),rgba(255,255,255,0.02));border-radius:18px;padding:28px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+    .hero-intro h2{font-family:Montserrat;font-size:28px;margin:0 0 8px}
+    .tagline{display:inline-flex;align-items:center;gap:10px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(246,200,95,0.12), rgba(209,155,59,0.06));color:var(--accent);font-weight:700;margin-bottom:12px}
+    .pitch{font-size:15px;color:var(--muted);margin-bottom:18px}
+
+    .ctas{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#071221}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* avatar + stats */
+    .profile-card{display:flex;flex-direction:column;align-items:center;padding:22px;border-radius:14px}
+    .avatar{width:160px;height:160px;border-radius:16px;background:linear-gradient(180deg,#fff1cc, #ffd77a);display:grid;place-items:center;font-size:42px;font-weight:800;color:#2b1700}
+    .role{margin-top:12px;font-weight:700}
+    .small{color:var(--muted);font-size:13px}
+
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:8px 12px;border-radius:10px;text-align:center}
+    .stat strong{display:block;font-size:18px}
+
+    /* ---------- SECTIONS ---------- */
+    section{margin-top:28px}
+    h3{font-family:Montserrat;margin:0 0 12px}
+
+    /* skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .skill{padding:12px;border-radius:12px;background:linear-gradient(180deg,var(--glass-2),transparent);border:1px solid rgba(255,255,255,0.02)}
+    .meter{height:10px;background:rgba(255,255,255,0.05);border-radius:999px;overflow:hidden;margin-top:8px}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:999px}
+
+    /* projects (scoreboard cards) */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);position:relative}
+    .card .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+
+    .scoreboard{position:absolute;top:14px;right:14px;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));padding:6px 10px;border-radius:8px;font-weight:800;letter-spacing:1px}
+
+    /* bat divider (decorative) */
+    .bat-divider{height:64px;margin:36px 0;display:flex;align-items:center;justify-content:center}
+    .bat{width:260px;height:18px;border-radius:8px;background:linear-gradient(90deg,#d6a36a,#8d5a34);position:relative;box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+    .bat:after{content:'';position:absolute;right:-28px;top:-8px;width:64px;height:40px;background:linear-gradient(180deg,#cc8f4e,#7a4a2a);border-radius:6px;transform:rotate(18deg)}
+
+    /* contact */
+    .contact{display:grid;grid-template-columns:1fr 350px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    textarea{min-height:120px}
+
+    /* footer */
+    footer{margin-top:30px;text-align:center;color:var(--muted)}
+
+    /* cricket-ball hover */
+    .ball{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#fff,#ffd7a6);box-shadow:inset -6px -10px 18px rgba(0,0,0,0.12);transition:transform .25s ease}
+    .ball:hover{transform:translateY(-6px) rotate(8deg)}
+    .seam{width:24px;height:24px;border-radius:50%;position:relative}
+    .seam:before,.seam:after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:2px;height:100%;background:#b33}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .projects{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+      nav a{display:none}
+      .nav{padding:10px}
+      .logo{width:44px;height:44px;font-size:18px}
+      .avatar{width:120px;height:120px}
+    }
+
+    /* small interactions */
+    .card:hover{transform:translateY(-6px);transition:transform .2s ease}
+    .btn:active{transform:translateY(1px)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">CS</div>
+          <div>
+            <h1>Shivang Sharma</h1>
+            <p>Frontend Developer · Cricket Fanatic</p>
+          </div>
+        </div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact" class="primary">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card hero-intro">
+          <span class="tagline">🏏 Cricket Themed Portfolio</span>
+          <h2>Hi — I'm <span style="color:var(--accent);">Shivang Sharma</span></h2>
+          <p class="pitch">A front-end developer who builds modern, responsive interfaces with delightful micro-interactions. I blend clean code with a passion for cricket to create playful, professional websites.</p>
+
+          <div class="ctas">
+            <a href="#projects" class="btn btn-primary">See Projects</a>
+            <a href="#contact" class="btn btn-outline">Hire Me</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+            <div class="ball" title="Cricket ball">
+              <div class="seam"></div>
+            </div>
+            <div style="color:var(--muted);font-size:13px">Fun fact: I sketch match scorecards in my free time.</div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="small">Based in India</div>
+            <div class="small">Available for freelance</div>
+            <div class="small">Open to remote roles</div>
+          </div>
+        </div>
+
+        <aside class="hero-card profile-card">
+          <div class="avatar">Shivang</div>
+          <div class="role">Frontend Developer</div>
+          <div class="small">HTML · CSS · JS · React</div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>5+</strong>
+              <span class="small">Years</span>
+            </div>
+            <div class="stat">
+              <strong>20+</strong>
+              <span class="small">Projects</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="bat-divider" aria-hidden="true"><div class="bat"></div></div>
+
+      <section id="about">
+        <h3>About Me</h3>
+        <div class="hero-card">
+          <p style="color:var(--muted);">I design and code user interfaces that are simple, accessible and a joy to use. My work focuses on performance, responsiveness, and polished visuals. The cricket theme is a playful guiding motif — pitch greens, scoreboard-like cards and ball/bat accents — used with restraint to keep the experience professional.</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h3>Skills</h3>
+        <div class="skills-grid">
+          <div class="skill">
+            <strong>HTML & CSS</strong>
+            <div class="meter" aria-hidden><i style="width:95%"></i></div>
+            <div class="small">Semantic markup, responsive layout, animations</div>
+          </div>
+          <div class="skill">
+            <strong>JavaScript</strong>
+            <div class="meter"><i style="width:82%"></i></div>
+            <div class="small">DOM, fetch API, ES6+, tooling</div>
+          </div>
+          <div class="skill">
+            <strong>React</strong>
+            <div class="meter"><i style="width:75%"></i></div>
+            <div class="small">Components, hooks, state management</div>
+          </div>
+          <div class="skill">
+            <strong>UI Design</strong>
+            <div class="meter"><i style="width:88%"></i></div>
+            <div class="small">Figma basics, design systems</div>
+          </div>
+          <div class="skill">
+            <strong>Accessibility</strong>
+            <div class="meter"><i style="width:70%"></i></div>
+            <div class="small">ARIA, keyboard nav, semantic HTML</div>
+          </div>
+          <div class="skill">
+            <strong>Performance</strong>
+            <div class="meter"><i style="width:68%"></i></div>
+            <div class="small">Optimisation, images, critical CSS</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h3>Projects — Scoreboard</h3>
+        <div class="projects">
+          <article class="card">
+            <div class="scoreboard">88/4</div>
+            <div class="meta">Web App · 2024</div>
+            <h4>MatchScore — Live Scoreboard</h4>
+            <p class="small" style="margin-top:8px;color:var(--muted)">A responsive live scoreboard UI for cricket matches with ball-by-ball updating mock data and smooth transitions.</p>
+          </article>
+
+          <article class="card">
+            <div class="scoreboard">120*</div>
+            <div class="meta">Landing · 2023</div>
+            <h4>Pitchfolio — Portfolio Template</h4>
+            <p class="small" style="margin-top:8px;color:var(--muted)">A lightweight portfolio template with cricket-inspired visuals, built for creatives and players.</p>
+          </article>
+
+          <article class="card">
+            <div class="scoreboard">45/2</div>
+            <div class="meta">Tool · 2025</div>
+            <h4>Selector — CSS Pattern Builder</h4>
+            <p class="small" style="margin-top:8px;color:var(--muted)">An experimental CSS pattern generator focused on gradients, stitch patterns and decorative separators.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h3>Contact</h3>
+        <div class="contact">
+          <div class="hero-card">
+            <p class="small" style="color:var(--muted)">Interested in working together? Send a message — I reply quickly.</p>
+            <form onsubmit="event.preventDefault();alert('Thanks — message sent (demo).')">
+              <input type="text" placeholder="Your name" required>
+              <input type="email" placeholder="Email" required>
+              <textarea placeholder="Tell me about the project..." required></textarea>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-primary" type="submit">Send</button>
+                <button class="btn btn-outline" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="hero-card">
+            <h4 style="margin-top:0">Details</h4>
+            <p class="small">Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+            <p class="small">Location: India</p>
+            <p class="small">Availability: Freelance / Remote</p>
+
+            <div style="margin-top:18px;display:flex;gap:8px">
+              <a class="btn btn-outline" href="#">Resume</a>
+              <a class="btn btn-outline" href="#">GitHub</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <p>Made with ❤️ · Cricket vibes · © <span id="year"></span> Your Name</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
